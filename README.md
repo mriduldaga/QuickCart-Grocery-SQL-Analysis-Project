@@ -44,8 +44,8 @@ File: `data/quickcart_inventory.csv`
 
 ## Tools Used
 
-- PostgreSQL
-- pgAdmin or psql
+- MySQL 8.0+
+- MySQL Workbench
 - SQL concepts: filtering, grouping, aggregation, CASE statements, CTEs, window functions, and basic data cleaning
 
 ## Project Structure
@@ -63,7 +63,7 @@ QuickCart-Grocery-SQL-Analysis-Project/
 
 ### 1. Database Setup
 
-The project creates a dedicated schema called `quickcart` and loads the CSV into a raw table.
+The project creates a dedicated database called `quickcart` and loads the CSV into a raw table.
 
 ### 2. Data Exploration
 
@@ -118,16 +118,25 @@ The analysis answers 15 business questions across inventory, pricing, discounts,
 
 ## How to Run
 
-1. Create a PostgreSQL database.
+1. Open MySQL Workbench.
 2. Open `sql/quickcart_inventory_analysis.sql`.
-3. Run the schema and raw table creation queries.
-4. Import `data/quickcart_inventory.csv` into `quickcart.inventory_raw`.
-5. Run the cleaning and analysis queries.
+3. Run the database setup and `inventory_raw` table creation section.
+4. Import `data/quickcart_inventory.csv` into the `inventory_raw` table using MySQL Workbench's Table Data Import Wizard.
+5. Run the exploration, cleaning, and analysis queries.
 
-If you use `psql`, you can use this import command from the project folder:
+After the import, this query should return `3732`:
 
 ```sql
-\copy quickcart.inventory_raw FROM 'data/quickcart_inventory.csv' WITH (FORMAT csv, HEADER true);
+SELECT COUNT(*) AS total_rows
+FROM inventory_raw;
+```
+
+If you see `Error Code: 1049. Unknown database 'quickcart'`, run the setup lines at the top of the SQL file first:
+
+```sql
+DROP DATABASE IF EXISTS quickcart;
+CREATE DATABASE quickcart;
+USE quickcart;
 ```
 
 ## Why This Project Works for a Portfolio
